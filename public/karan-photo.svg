@@ -1,0 +1,7 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#3B82F6"/>
+  <circle cx="400" cy="320" r="120" fill="white" opacity="0.3"/>
+  <circle cx="400" cy="480" r="180" fill="white" opacity="0.3"/>
+  <text x="400" y="420" font-family="Arial, sans-serif" font-size="48" fill="white" text-anchor="middle" font-weight="bold">KARAN SONI</text>
+  <text x="400" y="460" font-family="Arial, sans-serif" font-size="24" fill="white" text-anchor="middle" opacity="0.9">Product Manager</text>
+</svg>
