@@ -22,16 +22,19 @@ A modern, animated portfolio website built with Next.js 16, React 19, TypeScript
 ### Installation
 
 1. Clone the repository
+
 ```bash
 cd karan-portfolio
 ```
 
 2. Install dependencies
+
 ```bash
 npm install
 ```
 
 3. Run the development server
+
 ```bash
 npm run dev
 ```
@@ -43,6 +46,7 @@ npm run dev
 Before deploying, replace these placeholder files with actual content:
 
 ### 1. Profile Photo
+
 - **File**: `/public/karan-photo.svg` (currently a placeholder SVG)
 - Replace with Karan's professional headshot: rename your photo to `karan-photo.jpg` or `karan-photo.png`
 - Update the path in `app/components/Hero.tsx` line 79 to match your file extension
@@ -50,10 +54,12 @@ Before deploying, replace these placeholder files with actual content:
 - Format: JPG, PNG, or WebP
 
 ### 2. Resume PDF
+
 - **File**: `/public/resume.pdf`
 - Replace with Karan's actual resume in PDF format
 
 ### 3. Blog Images (Optional)
+
 - `/public/blog-fintech.jpg`
 - `/public/blog-product.jpg`
 - `/public/blog-ml.jpg`
@@ -67,6 +73,7 @@ Before deploying, replace these placeholder files with actual content:
 ### Update Contact Information
 
 Edit the following files to update contact details:
+
 - `app/components/Hero.tsx` - Hero section
 - `app/components/Contact.tsx` - Contact section
 - `app/components/Footer.tsx` - Footer
@@ -74,6 +81,7 @@ Edit the following files to update contact details:
 ### Modify Blog Content
 
 Blog posts are stored in `app/data/blogs.ts`. You can:
+
 - Edit existing blog posts
 - Add new blog posts
 - Change categories and tags
@@ -81,6 +89,7 @@ Blog posts are stored in `app/data/blogs.ts`. You can:
 ### Change Colors/Theme
 
 The color scheme uses Tailwind CSS classes. Main colors:
+
 - Primary: Blue-600 (`bg-blue-600`)
 - Secondary: Purple-600 (`bg-purple-600`)
 - Accent: Blue-50, Purple-50
@@ -141,30 +150,35 @@ karan-portfolio/
 ## Features in Detail
 
 ### Hero Section
+
 - Animated entrance
 - Profile photo with gradient backdrop
 - Call-to-action buttons
 - Social media links
 
 ### Experience Section
+
 - Timeline design with smooth scroll animations
 - Company cards with hover effects
 - Achievement highlights
 - Intersection Observer for scroll-triggered animations
 
 ### Skills Section
+
 - Categorized skill display
 - Icon-based visual design
 - Hover animations
 - Responsive grid layout
 
 ### Blog Section
+
 - Card-based blog listing
 - Category badges
 - Read time estimates
 - Click to navigate to full blog post
 
 ### Blog Post Pages
+
 - Dynamic routing (`/blog/[id]`)
 - Full markdown-style content
 - Related articles
@@ -172,6 +186,7 @@ karan-portfolio/
 - Back navigation
 
 ### Contact Section
+
 - Functional contact form
 - Contact information display
 - Resume download button
@@ -188,6 +203,7 @@ The portfolio includes 5 detailed blog posts based on Karan's experience:
 5. **Platform Thinking** - API-led product development
 
 Each blog post includes:
+
 - Real metrics and results
 - Practical frameworks
 - Code examples (where relevant)
@@ -201,10 +217,10 @@ This project is private and proprietary.
 ## Support
 
 For any questions or issues, contact:
+
 - Email: Karan7117@gmail.com
 - LinkedIn: linkedin.com/in/karansas
 
 ---
 
 Built with ❤️ using Next.js
-

@@ -85,16 +85,19 @@ Based on Karan's resume, I created 5 comprehensive blog posts:
 ### 1. Replace Placeholder Files
 
 **Profile Photo:**
+
 - Current: `/public/karan-photo.svg` (blue placeholder with text)
 - Replace with: Karan's actual professional headshot
 - Rename your photo to `karan-photo.jpg` or `karan-photo.png`
 - Update line 79 in `app/components/Hero.tsx` to match your file extension
 
 **Resume PDF:**
+
 - Current: `/public/resume.pdf` (empty placeholder)
 - Replace with: Karan's actual resume PDF
 
 **Blog Images (Optional):**
+
 - Currently using gradient backgrounds with emojis
 - You can replace these files if you have specific images:
   - `/public/blog-fintech.jpg`
@@ -108,6 +111,7 @@ Based on Karan's resume, I created 5 comprehensive blog posts:
 The LinkedIn URL is currently set to `https://linkedin.com/in/karansas`
 
 Update if needed in:
+
 - `app/components/Hero.tsx`
 - `app/components/Contact.tsx`
 - `app/components/Footer.tsx`
@@ -117,6 +121,7 @@ Update if needed in:
 The dev server should be running at: http://localhost:3000
 
 Navigate through:
+
 - Hero section ✓
 - Experience section (scroll to see animations) ✓
 - Skills section ✓
@@ -128,27 +133,32 @@ Navigate through:
 ### 4. Customize (Optional)
 
 **Edit Blog Content:**
+
 - File: `app/data/blogs.ts`
 - You can modify, add, or remove blog posts
 
 **Change Colors:**
+
 - Primary color: Blue-600
 - Secondary: Purple-600
 - Edit component files to change theme
 
 **Update Metadata:**
+
 - File: `app/layout.tsx`
 - Update SEO title and description
 
 ### 5. Deploy
 
 **Recommended: Vercel**
+
 1. Push code to GitHub
 2. Go to vercel.com
 3. Import repository
 4. Deploy (auto-detects Next.js)
 
 **Alternative: Netlify**
+
 1. Push code to GitHub
 2. Go to netlify.com
 3. Import repository
@@ -207,6 +217,7 @@ npm run lint
 ## Support
 
 If you need to make changes:
+
 - Blog content: `app/data/blogs.ts`
 - Components: `app/components/`
 - Styles: `app/globals.css` and Tailwind classes in components

@@ -11,13 +11,14 @@ export interface Blog {
 
 export const blogs: Blog[] = [
   {
-    id: 'scaling-fintech-lending',
-    title: 'Scaling Fintech Lending: From ₹200Cr to ₹500Cr in 6 Months',
-    excerpt: 'A deep dive into the strategies, data-driven decisions, and risk frameworks that helped triple disbursals while maintaining credit quality.',
-    category: 'Fintech',
-    date: 'Feb 10, 2026',
-    readTime: '8 min read',
-    image: '/blog-fintech.jpg',
+    id: "scaling-fintech-lending",
+    title: "Scaling Fintech Lending: From ₹200Cr to ₹500Cr in 6 Months",
+    excerpt:
+      "A deep dive into the strategies, data-driven decisions, and risk frameworks that helped triple disbursals while maintaining credit quality.",
+    category: "Fintech",
+    date: "Feb 10, 2026",
+    readTime: "8 min read",
+    image: "/blog-fintech.jpg",
     content: `
 # Scaling Fintech Lending: From ₹200Cr to ₹500Cr in 6 Months
 
@@ -93,16 +94,18 @@ The companies that figure out how to balance growth with quality will win this s
 ---
 
 *Want to discuss fintech product strategies? Connect with me on [LinkedIn](https://linkedin.com/in/karansas)*
-    `
+    `,
   },
   {
-    id: 'zero-to-one-product-launches',
-    title: 'The Art of 0-to-1 Product Launches: Lessons from Building Longwalks',
-    excerpt: 'How we built and launched a mental-health social platform from scratch, achieving 4.5x organic growth in the first year.',
-    category: 'Product Management',
-    date: 'Jan 28, 2026',
-    readTime: '10 min read',
-    image: '/blog-product.jpg',
+    id: "zero-to-one-product-launches",
+    title:
+      "The Art of 0-to-1 Product Launches: Lessons from Building Longwalks",
+    excerpt:
+      "How we built and launched a mental-health social platform from scratch, achieving 4.5x organic growth in the first year.",
+    category: "Product Management",
+    date: "Jan 28, 2026",
+    readTime: "10 min read",
+    image: "/blog-product.jpg",
     content: `
 # The Art of 0-to-1 Product Launches: Lessons from Building Longwalks
 
@@ -225,16 +228,17 @@ Every successful product started at zero. The question is: do you have what it t
 ---
 
 *Building a 0-to-1 product? I'd love to hear about it. Reach out on [LinkedIn](https://linkedin.com/in/karansas)*
-    `
+    `,
   },
   {
-    id: 'ml-product-management',
-    title: 'ML in Product Management: Beyond the Hype',
-    excerpt: 'Practical insights on leveraging machine learning for product growth, from smart segmentation to predictive models.',
-    category: 'AI/ML',
-    date: 'Jan 15, 2026',
-    readTime: '7 min read',
-    image: '/blog-ml.jpg',
+    id: "ml-product-management",
+    title: "ML in Product Management: Beyond the Hype",
+    excerpt:
+      "Practical insights on leveraging machine learning for product growth, from smart segmentation to predictive models.",
+    category: "AI/ML",
+    date: "Jan 15, 2026",
+    readTime: "7 min read",
+    image: "/blog-ml.jpg",
     content: `
 # ML in Product Management: Beyond the Hype
 
@@ -405,16 +409,18 @@ When used right, ML can be a massive competitive advantage. When used wrong, it'
 ---
 
 *Want to discuss ML in product management? Let's connect on [LinkedIn](https://linkedin.com/in/karansas)*
-    `
+    `,
   },
   {
-    id: 'behavioral-psychology-product-design',
-    title: 'Behavioral Psychology in Product Design: Driving Engagement and Retention',
-    excerpt: 'How understanding human psychology can dramatically improve your product metrics - with real examples from my work.',
-    category: 'UX/Design',
-    date: 'Dec 18, 2025',
-    readTime: '9 min read',
-    image: '/blog-psychology.jpg',
+    id: "behavioral-psychology-product-design",
+    title:
+      "Behavioral Psychology in Product Design: Driving Engagement and Retention",
+    excerpt:
+      "How understanding human psychology can dramatically improve your product metrics - with real examples from my work.",
+    category: "UX/Design",
+    date: "Dec 18, 2025",
+    readTime: "9 min read",
+    image: "/blog-psychology.jpg",
     content: `
 # Behavioral Psychology in Product Design: Driving Engagement and Retention
 
@@ -627,16 +633,17 @@ Master these principles, and you'll build products people love using.
 ---
 
 *Interested in behavioral product design? Let's chat on [LinkedIn](https://linkedin.com/in/karansas)*
-    `
+    `,
   },
   {
-    id: 'platform-thinking-api-strategy',
-    title: 'Platform Thinking: Building Scalable API-Led Products',
-    excerpt: 'How I built platform integrations that unlocked ₹100Cr+ monthly value at StashFin - a guide to API-first product management.',
-    category: 'Platform Strategy',
-    date: 'Nov 30, 2025',
-    readTime: '11 min read',
-    image: '/blog-platform.jpg',
+    id: "platform-thinking-api-strategy",
+    title: "Platform Thinking: Building Scalable API-Led Products",
+    excerpt:
+      "How I built platform integrations that unlocked ₹100Cr+ monthly value at StashFin - a guide to API-first product management.",
+    category: "Platform Strategy",
+    date: "Nov 30, 2025",
+    readTime: "11 min read",
+    image: "/blog-platform.jpg",
     content: `
 # Platform Thinking: Building Scalable API-Led Products
 
@@ -953,6 +960,6 @@ Start thinking platform. Start building ecosystems.
 ---
 
 *Building a platform? I'd love to discuss API strategy. Connect on [LinkedIn](https://linkedin.com/in/karansas)*
-    `
-  }
+    `,
+  },
 ];

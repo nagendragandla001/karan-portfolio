@@ -9,10 +9,10 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function BlogPost({ 
-  params 
-}: { 
-  params: Promise<{ id: string }> 
+export default async function BlogPost({
+  params,
+}: {
+  params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
   const blog = blogs.find((b: Blog) => b.id === id);
@@ -53,9 +53,7 @@ export default async function BlogPost({
       {/* Blog Content */}
       <article className="container mx-auto px-6 py-16 max-w-4xl">
         <div className="bg-white rounded-xl shadow-lg p-8 md:p-12">
-          <div className="blog-content">
-            {renderBlogContent(blog.content)}
-          </div>
+          <div className="blog-content">{renderBlogContent(blog.content)}</div>
         </div>
 
         {/* Share Section */}
@@ -107,21 +105,24 @@ export default async function BlogPost({
 
 // Improved markdown to React components converter
 function renderBlogContent(markdown: string) {
-  const lines = markdown.trim().split('\n');
+  const lines = markdown.trim().split("\n");
   const elements: React.ReactElement[] = [];
   let currentParagraph: string[] = [];
   let inCodeBlock = false;
   let codeBlockContent: string[] = [];
-  let codeBlockLanguage = '';
+  let codeBlockLanguage = "";
   let key = 0;
 
   const flushParagraph = () => {
     if (currentParagraph.length > 0) {
-      const content = currentParagraph.join('\n');
+      const content = currentParagraph.join("\n");
       elements.push(
-        <p key={`p-${key++}`} className="text-gray-700 text-lg leading-relaxed mb-6">
+        <p
+          key={`p-${key++}`}
+          className="text-gray-700 text-lg leading-relaxed mb-6"
+        >
           {parseInlineMarkdown(content)}
-        </p>
+        </p>,
       );
       currentParagraph = [];
     }
@@ -129,25 +130,28 @@ function renderBlogContent(markdown: string) {
 
   lines.forEach((line, index) => {
     // Code blocks
-    if (line.startsWith('```')) {
+    if (line.startsWith("```")) {
       if (!inCodeBlock) {
         flushParagraph();
         inCodeBlock = true;
-        codeBlockLanguage = line.slice(3).trim() || 'text';
+        codeBlockLanguage = line.slice(3).trim() || "text";
         codeBlockContent = [];
       } else {
         inCodeBlock = false;
         elements.push(
-          <div key={`code-${key++}`} className="my-8 rounded-lg overflow-hidden shadow-md">
+          <div
+            key={`code-${key++}`}
+            className="my-8 rounded-lg overflow-hidden shadow-md"
+          >
             <div className="bg-gray-800 px-4 py-2 text-gray-300 text-sm font-mono">
               {codeBlockLanguage}
             </div>
             <pre className="bg-gray-900 text-gray-100 p-6 overflow-x-auto">
               <code className="text-sm font-mono leading-relaxed">
-                {codeBlockContent.join('\n')}
+                {codeBlockContent.join("\n")}
               </code>
             </pre>
-          </div>
+          </div>,
         );
         codeBlockContent = [];
       }
@@ -160,72 +164,93 @@ function renderBlogContent(markdown: string) {
     }
 
     // Headers
-    if (line.startsWith('# ')) {
+    if (line.startsWith("# ")) {
       flushParagraph();
       elements.push(
-        <h1 key={`h1-${key++}`} className="text-4xl font-bold text-gray-900 mb-6 mt-12 first:mt-0">
+        <h1
+          key={`h1-${key++}`}
+          className="text-4xl font-bold text-gray-900 mb-6 mt-12 first:mt-0"
+        >
           {parseInlineMarkdown(line.slice(2))}
-        </h1>
+        </h1>,
       );
-    } else if (line.startsWith('## ')) {
+    } else if (line.startsWith("## ")) {
       flushParagraph();
       elements.push(
-        <h2 key={`h2-${key++}`} className="text-3xl font-bold text-gray-900 mb-4 mt-12 pt-8 border-t border-gray-200 first:border-0 first:pt-0">
+        <h2
+          key={`h2-${key++}`}
+          className="text-3xl font-bold text-gray-900 mb-4 mt-12 pt-8 border-t border-gray-200 first:border-0 first:pt-0"
+        >
           {parseInlineMarkdown(line.slice(3))}
-        </h2>
+        </h2>,
       );
-    } else if (line.startsWith('### ')) {
+    } else if (line.startsWith("### ")) {
       flushParagraph();
       elements.push(
-        <h3 key={`h3-${key++}`} className="text-2xl font-bold text-gray-900 mb-3 mt-8">
+        <h3
+          key={`h3-${key++}`}
+          className="text-2xl font-bold text-gray-900 mb-3 mt-8"
+        >
           {parseInlineMarkdown(line.slice(4))}
-        </h3>
+        </h3>,
       );
-    } else if (line.startsWith('#### ')) {
+    } else if (line.startsWith("#### ")) {
       flushParagraph();
       elements.push(
-        <h4 key={`h4-${key++}`} className="text-xl font-bold text-gray-900 mb-3 mt-6">
+        <h4
+          key={`h4-${key++}`}
+          className="text-xl font-bold text-gray-900 mb-3 mt-6"
+        >
           {parseInlineMarkdown(line.slice(5))}
-        </h4>
+        </h4>,
       );
     }
     // Horizontal rule
-    else if (line.trim() === '---') {
+    else if (line.trim() === "---") {
       flushParagraph();
       elements.push(
-        <hr key={`hr-${key++}`} className="my-12 border-gray-300" />
+        <hr key={`hr-${key++}`} className="my-12 border-gray-300" />,
       );
     }
     // Unordered list
-    else if (line.startsWith('- ')) {
+    else if (line.startsWith("- ")) {
       flushParagraph();
       const listItems: string[] = [line.slice(2)];
       let i = index + 1;
-      while (i < lines.length && lines[i].startsWith('- ')) {
+      while (i < lines.length && lines[i].startsWith("- ")) {
         listItems.push(lines[i].slice(2));
         i++;
       }
       elements.push(
-        <ul key={`ul-${key++}`} className="list-disc list-outside ml-6 mb-6 space-y-2">
+        <ul
+          key={`ul-${key++}`}
+          className="list-disc list-outside ml-6 mb-6 space-y-2"
+        >
           {listItems.map((item, idx) => (
-            <li key={`li-${idx}`} className="text-gray-700 text-lg leading-relaxed pl-2">
+            <li
+              key={`li-${idx}`}
+              className="text-gray-700 text-lg leading-relaxed pl-2"
+            >
               {parseInlineMarkdown(item)}
             </li>
           ))}
-        </ul>
+        </ul>,
       );
     }
     // Blockquote
-    else if (line.startsWith('> ')) {
+    else if (line.startsWith("> ")) {
       flushParagraph();
       elements.push(
-        <blockquote key={`quote-${key++}`} className="border-l-4 border-blue-600 pl-6 py-2 my-6 italic text-gray-700 bg-blue-50 rounded-r-lg">
+        <blockquote
+          key={`quote-${key++}`}
+          className="border-l-4 border-blue-600 pl-6 py-2 my-6 italic text-gray-700 bg-blue-50 rounded-r-lg"
+        >
           {parseInlineMarkdown(line.slice(2))}
-        </blockquote>
+        </blockquote>,
       );
     }
     // Empty line
-    else if (line.trim() === '') {
+    else if (line.trim() === "") {
       flushParagraph();
     }
     // Regular paragraph
@@ -246,39 +271,45 @@ function parseInlineMarkdown(text: string): React.ReactNode {
 
   // Process bold, italic, code, and links
   const patterns = [
-    { regex: /\*\*\*(.+?)\*\*\*/g, Component: 'strong-em' },
-    { regex: /\*\*(.+?)\*\*/g, Component: 'strong' },
-    { regex: /\*(.+?)\*/g, Component: 'em' },
-    { regex: /`(.+?)`/g, Component: 'code' },
-    { regex: /\[(.+?)\]\((.+?)\)/g, Component: 'link' },
+    { regex: /\*\*\*(.+?)\*\*\*/g, Component: "strong-em" },
+    { regex: /\*\*(.+?)\*\*/g, Component: "strong" },
+    { regex: /\*(.+?)\*/g, Component: "em" },
+    { regex: /`(.+?)`/g, Component: "code" },
+    { regex: /\[(.+?)\]\((.+?)\)/g, Component: "link" },
   ];
 
   const processText = (str: string): React.ReactNode[] => {
     const result: React.ReactNode[] = [];
     let lastIndex = 0;
     let match;
-    
+
     // Find all matches for all patterns
-    const matches: Array<{ index: number; length: number; type: string; content: string; url?: string }> = [];
-    
-    patterns.forEach(pattern => {
+    const matches: Array<{
+      index: number;
+      length: number;
+      type: string;
+      content: string;
+      url?: string;
+    }> = [];
+
+    patterns.forEach((pattern) => {
       const regex = new RegExp(pattern.regex);
       let m;
       while ((m = regex.exec(str)) !== null) {
-        if (pattern.Component === 'link') {
+        if (pattern.Component === "link") {
           matches.push({
             index: m.index,
             length: m[0].length,
             type: pattern.Component,
             content: m[1],
-            url: m[2]
+            url: m[2],
           });
         } else {
           matches.push({
             index: m.index,
             length: m[0].length,
             type: pattern.Component,
-            content: m[1]
+            content: m[1],
           });
         }
       }
@@ -298,23 +329,38 @@ function parseInlineMarkdown(text: string): React.ReactNode {
         // Add formatted match
         const key = `inline-${keyCounter++}`;
         switch (match.type) {
-          case 'strong-em':
-            result.push(<strong key={key}><em>{match.content}</em></strong>);
-            break;
-          case 'strong':
-            result.push(<strong key={key} className="font-bold text-gray-900">{match.content}</strong>);
-            break;
-          case 'em':
-            result.push(<em key={key} className="italic">{match.content}</em>);
-            break;
-          case 'code':
+          case "strong-em":
             result.push(
-              <code key={key} className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-sm font-mono">
-                {match.content}
-              </code>
+              <strong key={key}>
+                <em>{match.content}</em>
+              </strong>,
             );
             break;
-          case 'link':
+          case "strong":
+            result.push(
+              <strong key={key} className="font-bold text-gray-900">
+                {match.content}
+              </strong>,
+            );
+            break;
+          case "em":
+            result.push(
+              <em key={key} className="italic">
+                {match.content}
+              </em>,
+            );
+            break;
+          case "code":
+            result.push(
+              <code
+                key={key}
+                className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-sm font-mono"
+              >
+                {match.content}
+              </code>,
+            );
+            break;
+          case "link":
             result.push(
               <a
                 key={key}
@@ -324,7 +370,7 @@ function parseInlineMarkdown(text: string): React.ReactNode {
                 className="text-blue-600 hover:text-blue-800 underline font-medium"
               >
                 {match.content}
-              </a>
+              </a>,
             );
             break;
         }

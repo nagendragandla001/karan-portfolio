@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Karan Soni - Principal Product Manager",
-  description: "Product Leader with 10+ years of experience building and scaling high-growth B2C platforms in Fintech and Marketplaces",
+  description:
+    "Product Leader with 10+ years of experience building and scaling high-growth B2C platforms in Fintech and Marketplaces",
 };
 
 export default function RootLayout({
